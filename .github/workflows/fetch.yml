@@ -1,0 +1,59 @@
+name: Deploy Markdown Updates
+
+# Trigger on push to master AND once a week
+on:
+  push:
+    branches:
+      - master
+  schedule:
+    - cron: '0 0 * * 0' # Every Sunday at 00:00 UTC
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Checkout the code
+      - name: Checkout code
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0  # Needed to push changes back
+
+      # Set up Node.js environment
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '16'
+
+      # Install dependencies
+      - name: Install dependencies
+        run: npm install
+
+      # Run your app to generate markdown
+      - name: Generate Markdown
+        run: npm run start
+
+      # Configure git
+      - name: Configure Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      # Switch to docs branch
+      - name: Checkout docs branch
+        run: |
+          git fetch origin docs
+          git checkout docs || git checkout -b docs
+
+      # Copy generated markdown to docs/updates
+      - name: Copy markdown output
+        run: |
+          mkdir -p docs/updates
+          cp -r output/markdown/* docs/updates/
+
+      # Commit and push changes
+      - name: Commit and push
+        run: |
+          git add docs/updates
+          git diff-index --quiet HEAD || git commit -m "Update markdown output"
+          git push origin docs
