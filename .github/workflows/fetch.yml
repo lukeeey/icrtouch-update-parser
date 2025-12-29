@@ -43,7 +43,7 @@ jobs:
       - name: Copy markdown output
         run: |
           # Copy updates folder to root
-          cp -r output/markdown/updates ./updates
+          cp -r output/markdown/updates .
           
           # Copy README.md to root
           cp output/markdown/README.md ./
