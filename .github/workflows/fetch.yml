@@ -33,11 +33,11 @@ jobs:
       - name: Generate Markdown
         run: npm run start
 
-      # Configure git
       - name: Configure Git
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
 
       # Switch to docs branch
       - name: Checkout docs branch
@@ -50,6 +50,13 @@ jobs:
         run: |
           mkdir -p docs/updates
           cp -r output/markdown/* docs/updates/
+
+      # Copy generated markdown to docs/updates
+      - name: Copy markdown output
+        run: |
+          mkdir -p docs/updates
+          cp -r output/markdown/* docs/updates/
+          cp output/markdown/README.md docs/README.md
 
       # Commit and push changes
       - name: Commit and push
