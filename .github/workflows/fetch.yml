@@ -42,7 +42,7 @@ jobs:
 
       - name: Copy markdown output
         run: |
-          mkdir -p docs/updates
+          mkdir -p updates
           cp -r output/markdown/* updates/
           cp output/markdown/README.md README.md
 
