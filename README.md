@@ -1,7 +1,40 @@
 # ICRTouch Updates
 
+## 2025
+
+- [ICRTouch v82.08](./updates/8208.md) (04/12/2025)
+- [ICRTouch v82.07](./updates/8207.md) (27/10/2025)
+- [ICRTouch v82.06](./updates/8206.md) (15/09/2025)
+- [ICRTouch v82.05](./updates/8205.md) (02/09/2025)
+- [ICRTouch v82.04](./updates/8204.md) (27/08/2025)
+- [ICRTouch v82.03](./updates/8203.md) (21/08/2025)
+- [ICRTouch v82.02](./updates/8202.md) (09/07/2025)
+- [ICRTouch v82.01](./updates/8201.md) (28/05/2025)
+- [ICRTouch v82.00](./updates/8200.md) (16/05/2025)
+- [ICRTouch v80.14](./updates/8014.md) (13/03/2025)
+- [ICRTouch v80.13](./updates/8013.md) (24/02/2025)
+- [ICRTouch v80.12](./updates/8012.md) (10/02/2025)
+- [ICRTouch v80.11](./updates/8011.md) (21/01/2025)
+- [ICRTouch v80.10](./updates/8010.md) (15/01/2025)
+
+## 2024
+
+- [ICRTouch v80.09](./updates/8009.md) (20/12/2024)
+- [ICRTouch v80.08](./updates/8008.md) (09/12/2024)
+- [ICRTouch v80.07](./updates/8007.md) (02/12/2024)
+- [ICRTouch v80.06](./updates/8006.md) (29/10/2024)
+- [ICRTouch v80.05](./updates/8005.md) (01/10/2024)
+- [ICRTouch v80.04](./updates/8004.md) (12/08/2024)
+- [ICRTouch v80.03](./updates/8003.md) (29/05/2024)
+- [ICRTouch v80.02](./updates/8002.md) (30/04/2024)
+- [ICRTouch v80.01](./updates/8001.md) (21/03/2024)
+- [ICRTouch v80.00](./updates/8000.md) (19/03/2024)
+- [ICRTouch v78.14](./updates/7814.md) (07/02/2024)
+
 ## 2023
 
+- [ICRTouch v78.13](./updates/7813.md) (10/10/2023)
+- [ICRTouch v78.12](./updates/7812.md) (26/09/2023)
 - [ICRTouch v78.11](./updates/7811.md) (12/09/2023)
 - [ICRTouch v78.09](./updates/7809.md) (26/07/2023)
 - [ICRTouch v78.08](./updates/7808.md) (29/06/2023)
