@@ -50,12 +50,11 @@ jobs:
           mkdir -p docs/updates
           cp -r output/markdown/* docs/updates/
           cp output/markdown/README.md docs/README.md
-
       
       - name: Commit files
         uses: EndBug/add-and-commit@v9
         with:
-          add: "docs/updates/*,docs/README.md"
+          add: "docs/updates/* docs/README.md"
           commit: "Update markdown output"
           push: "origin docs --set-upstream --force"
           author_name: github-actions[bot]
