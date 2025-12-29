@@ -42,9 +42,11 @@ jobs:
 
       - name: Copy markdown output
         run: |
-          rm -rf updates
-          mkdir -p updates
-          cp -r output/markdown/* updates/
+          # Copy updates folder to root
+          cp -r output/markdown/updates ./updates
+          
+          # Copy README.md to root
+          cp output/markdown/README.md ./
           
       - name: Commit and push
         run: |
