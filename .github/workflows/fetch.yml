@@ -16,9 +16,6 @@ jobs:
       # Checkout the code
       - name: Checkout code
         uses: actions/checkout@v3
-        with:
-          fetch-depth: 0        # full history required for pushing
-          persist-credentials: false  # we will set our own token
 
       # Set up Node.js
       - name: Set up Node.js
@@ -54,9 +51,12 @@ jobs:
           cp -r output/markdown/* docs/updates/
           cp output/markdown/README.md docs/README.md
 
-      # Commit and push changes
-      - name: Commit and push
-        run: |
-          git add docs/updates docs/README.md
-          git diff-index --quiet HEAD || git commit -m "Update markdown output"
-          git push --set-upstream origin docs
+      - name: Commit files
+        uses: EndBug/add-and-commit@v9
+        with:
+          message: "Update markdown output"
+          add: "docs/updates/*,docs/README.md"
+          branch: docs
+          author_name: github-actions[bot]
+          author_email: github-actions[bot]@users.noreply.github.com
+          push: true
