@@ -1,61 +1,53 @@
 name: Deploy Markdown Updates
 
-# Trigger on push to master AND once a week
 on:
   push:
     branches:
       - master
   schedule:
-    - cron: '0 0 * * 0' # Every Sunday at 00:00 UTC
+    - cron: '0 0 * * 0'
 
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
 
     steps:
-      # Checkout the code
       - name: Checkout code
         uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+          persist-credentials: false
 
-      # Set up Node.js
       - name: Set up Node.js
         uses: actions/setup-node@v3
         with:
           node-version: '16'
 
-      # Install dependencies
       - name: Install dependencies
         run: npm install
 
-      # Run your app to generate markdown
       - name: Generate Markdown
         run: npm run start
 
-      # Configure Git for push
-      - name: Configure Git
+      - name: Configure Git for push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git remote set-url origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+          git remote set-url origin https://x-access-token:${{ secrets.PAT_TOKEN }}@github.com/${{ github.repository }}.git
 
-      # Switch to docs branch (create if missing)
       - name: Checkout docs branch
         run: |
           git fetch origin docs || true
           git checkout docs || git checkout -b docs
 
-      # Copy generated markdown and README.md
       - name: Copy markdown output
         run: |
           mkdir -p docs/updates
           cp -r output/markdown/* docs/updates/
           cp output/markdown/README.md docs/README.md
-      
-      - name: Commit files
-        uses: EndBug/add-and-commit@v9
-        with:
-          add: "docs/updates/* docs/README.md"
-          commit: "Update markdown output"
-          push: "origin docs --set-upstream --force"
-          author_name: github-actions[bot]
-          author_email: github-actions[bot]@users.noreply.github.com
+
+      - name: Commit and push
+        run: |
+          git add docs/updates docs/README.md
+          git diff-index --quiet HEAD || git commit -m "Update markdown output"
+          git push --set-upstream origin docs
