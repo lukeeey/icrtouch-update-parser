@@ -42,10 +42,10 @@ jobs:
 
       - name: Copy markdown output
         run: |
+          rm -rf updates
           mkdir -p updates
           cp -r output/markdown/* updates/
-          cp output/markdown/README.md README.md
-
+          
       - name: Commit and push
         run: |
           git add updates README.md
