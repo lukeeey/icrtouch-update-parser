@@ -43,11 +43,11 @@ jobs:
       - name: Copy markdown output
         run: |
           mkdir -p docs/updates
-          cp -r output/markdown/* docs/updates/
-          cp output/markdown/README.md docs/README.md
+          cp -r output/markdown/* updates/
+          cp output/markdown/README.md README.md
 
       - name: Commit and push
         run: |
-          git add docs/updates docs/README.md
+          git add updates README.md
           git diff-index --quiet HEAD || git commit -m "Update markdown output"
           git push --set-upstream origin docs
