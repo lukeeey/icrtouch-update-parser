@@ -2,6 +2,7 @@
 
 ## 2026
 
+- [ICRTouch v84.02](./updates/8402.md) (21/07/2026)
 - [ICRTouch v84.01](./updates/8401.md) (09/07/2026)
 - [ICRTouch v84.00](./updates/8400.md) (23/02/2026)
 
